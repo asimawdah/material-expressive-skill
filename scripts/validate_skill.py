@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Validate Agent Skill metadata and local Markdown references."""
+"""Validate Agent Skill metadata, JSON templates, and local Markdown references."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -12,12 +13,17 @@ from urllib.parse import unquote, urlsplit
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 INLINE_PATH_PATTERN = re.compile(r"\x60((?:references|templates)/[^\x60]+)\x60")
+MAX_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
 MAX_SKILL_LINES = 500
 
 
 def read_frontmatter(skill_file: Path) -> tuple[dict[str, str], str | None]:
-    """Return simple top-level YAML values and the Markdown body."""
+    """Read simple top-level YAML scalar fields and return the Markdown body.
+
+    The Agent Skills frontmatter used here intentionally keeps required fields
+    as simple scalars. This is not a general-purpose YAML parser.
+    """
     content = skill_file.read_text(encoding="utf-8")
     if not content.startswith("---\n"):
         return {}, None
@@ -30,6 +36,8 @@ def read_frontmatter(skill_file: Path) -> tuple[dict[str, str], str | None]:
     body = content[4 + closing.end() :]
     metadata: dict[str, str] = {}
     for line in frontmatter.splitlines():
+        if not line or line[0].isspace() or line.lstrip().startswith("#"):
+            continue
         key, separator, value = line.partition(":")
         if separator:
             metadata[key.strip()] = value.strip().strip('"').strip("'")
@@ -55,6 +63,7 @@ def validate(root: Path) -> list[str]:
 
     try:
         metadata, body = read_frontmatter(skill_file)
+        skill_content = skill_file.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         return [f"Could not read SKILL.md: {error}"]
 
@@ -67,12 +76,15 @@ def validate(root: Path) -> list[str]:
 
     if not name:
         errors.append("Frontmatter is missing the required 'name' field")
-    elif not NAME_PATTERN.fullmatch(name):
-        errors.append("Skill name must use lowercase letters, numbers, and single hyphens")
-    elif name != root.name:
-        errors.append(
-            f"Skill name '{name}' must match the skill directory name '{root.name}'"
-        )
+    else:
+        if len(name) > MAX_NAME_LENGTH:
+            errors.append(f"Skill name exceeds {MAX_NAME_LENGTH} characters")
+        if not NAME_PATTERN.fullmatch(name):
+            errors.append("Skill name must use lowercase letters, numbers, and single hyphens")
+        elif name != root.name:
+            errors.append(
+                f"Skill name '{name}' must match the skill directory name '{root.name}'"
+            )
 
     if not description:
         errors.append("Frontmatter is missing the required 'description' field")
@@ -82,10 +94,9 @@ def validate(root: Path) -> list[str]:
             f"({len(description)} found)"
         )
 
-    line_count = len(skill_file.read_text(encoding="utf-8").splitlines())
-    if line_count > MAX_SKILL_LINES:
+    if len(skill_content.splitlines()) > MAX_SKILL_LINES:
         errors.append(
-            f"SKILL.md has {line_count} lines; keep it at or below {MAX_SKILL_LINES}"
+            f"SKILL.md has {len(skill_content.splitlines())} lines; keep it at or below {MAX_SKILL_LINES}"
         )
 
     markdown_files = [skill_file, *root.rglob("*.md")]
@@ -122,6 +133,16 @@ def validate(root: Path) -> list[str]:
                 errors.append(
                     f"{markdown_file.relative_to(root)}: missing local reference: {destination}"
                 )
+
+    for json_file in root.rglob("*.json"):
+        resolved = json_file.resolve()
+        if not _is_inside_root(resolved, root):
+            errors.append(f"JSON file escapes the skill directory: {json_file}")
+            continue
+        try:
+            json.loads(resolved.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as error:
+            errors.append(f"{resolved.relative_to(root)}: invalid JSON ({error})")
 
     return errors
 

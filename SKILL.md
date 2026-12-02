@@ -1,121 +1,169 @@
 ---
 name: material-expressive-skill
-description: Design, implement, modernize, and review production interfaces with Material 3 and Material 3 Expressive. Use when a task mentions Material Design 3, M3 Expressive, Material You, expressive UI, Material components or theming, adaptive Material layouts, or a Material-focused accessibility/design review.
+description: Design, implement, modernize, and review production interfaces with Material 3 and Material 3 Expressive. Use for Material Design tasks, expressive components, Material theming, motion, adaptive layouts, cross-platform Material mapping, and Material-focused accessibility reviews.
 license: MIT
-compatibility: Agent Skills-compatible clients. No runtime dependencies; inspect the project and verify current platform APIs before implementation.
+compatibility: Agent Skills-compatible clients. No runtime dependencies. Inspect the target project and verify current platform APIs before implementation.
 metadata:
   author: asimawdah
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Material 3 Expressive
 
-Use this skill to create interfaces that behave like a coherent Material product, not screens that only imitate its surface style.
-
-Material 3 Expressive is an expansion of Material 3. It adds research-informed options for theming, components, motion, typography, and visual expression. It does not replace Material 3 foundations. Preserve familiar semantics and use expression to make important information, actions, and state easier to perceive.
+Create interfaces that work like coherent products, not screenshots that imitate a visual style. Material 3 Expressive expands Material 3 foundations with more ways to communicate hierarchy, state, and personality. It does not replace usability, accessibility, platform conventions, or the product's existing architecture.
 
 ## Non-negotiable principles
 
-- **Task before treatment.** Understand the user, task, information architecture, content priority, and interaction before styling.
-- **Semantics before spectacle.** Use the right component for the job. Never disguise navigation, actions, selection, or destructive behavior.
-- **Expression with a reason.** Every expressive choice must improve hierarchy, recognition, feedback, or emotional clarity.
-- **Platform truth.** Do not invent APIs, component availability, tokens, or version requirements. Native feature parity differs across Android, Wear OS, Flutter, web, and other platforms.
-- **Complete behavior.** Specify meaningful loading, empty, error, success, disabled, focus, hover, pressed, and selected states.
-- **Accessible by default.** Design for assistive technology, sufficient contrast, text scaling, keyboard and pointer input, reduced motion, localization, and right-to-left layouts.
-- **Preserve the codebase.** Inspect existing architecture and conventions. Do not migrate frameworks, replace libraries, or upgrade dependencies as incidental design work.
+- **Task before treatment.** Understand the user, primary task, information hierarchy, and interaction before styling.
+- **Semantics before spectacle.** Choose controls by behavior and meaning; preserve familiar navigation, selection, and destructive-action semantics.
+- **Expression with a reason.** Each expressive treatment must improve hierarchy, recognition, feedback, or comprehension.
+- **Platform truth.** Never invent APIs, dependencies, availability, or version requirements. Distinguish stable, experimental, preview, and community implementations.
+- **Complete behavior.** Include loading, empty, error, success, disabled, focus, hover, pressed, selected, expanded, and recovery states as relevant.
+- **Accessible by default.** Include screen-reader semantics, contrast, text scaling, keyboard/pointer/touch use, reduced motion, localization, and RTL.
+- **Preserve the codebase.** Inspect architecture and conventions. Do not migrate frameworks, replace libraries, or upgrade dependencies as incidental design work.
+- **Evidence over confidence.** Do not claim a visual audit, build, test, API verification, or accessibility pass without evidence.
+
+## Operating modes
+
+Identify the user's requested outcome and use the matching mode. A task can combine modes.
+
+1. **Design:** create a brief, hierarchy, component choices, token plan, and key states before implementation.
+2. **Implement:** inspect the project, build the requested experience, run available checks, and report what was actually verified.
+3. **Modernize:** preserve behavior and architecture while incrementally improving hierarchy, consistency, accessibility, and expressive quality.
+4. **Review:** inspect code and available screenshots, identify concrete issues with evidence, prioritize them, and fix them when asked.
+5. **Explain:** answer a focused Material question with the target platform, version, stability, and official source.
+
+Do not turn an implementation request into a report-only task. Do not rewrite unrelated screens or create a new design system unless required.
 
 ## Workflow
 
-Follow this sequence unless the user explicitly narrows the task.
+### 1. Inspect the target project
 
-### 1. Inspect the project and resolve the target
+Read project instructions, README, dependency manifests, architecture, relevant screens, theme setup, navigation, state management, tests, and build scripts. Identify:
 
-Identify the framework, platform, existing Material library and version, theme setup, navigation, reusable components, state-management approach, build/test commands, and current design conventions.
+- Framework, language, target platforms, and minimum OS/runtime versions.
+- Material library/package and exact version, including stable versus pre-release channel.
+- Existing color, typography, shape, spacing, and elevation tokens.
+- Reusable components, navigation, and state conventions.
+- Build, formatter, linter, unit, widget/component, and UI test commands.
+- Existing uncommitted work and constraints that must be preserved.
 
-Clarify only constraints that materially change architecture. Otherwise, make conservative assumptions and state them briefly. Never assume a UI library supports a newly announced M3 Expressive feature: check the official API and release notes first.
+For a repository-wide reconnaissance, use the optional helper:
 
-### 2. Understand the product
+~~~bash
+python scripts/analyze_project.py /path/to/project
+~~~
 
-Capture:
+The analyzer is a quick index, not a substitute for reading source files. It never edits the target project.
 
-- Primary user, goal, and success action.
-- Screen or flow boundaries and information hierarchy.
-- Content density, data relationships, and important decisions.
-- Brand constraints and the allowed degree of visual change.
-- Supported devices, window sizes, orientations, and input methods.
-- Required states, failure paths, permissions, and destructive actions.
-- Accessibility, localization, privacy, and performance constraints.
+### 2. Understand the product task
 
-Use [the design brief](templates/design-brief.md) when a structured brief would help.
+Capture the primary user, user goal, success action, content hierarchy, important decisions, data relationships, brand constraints, supported windows/devices, input methods, permissions, failure paths, accessibility needs, localization, privacy, and performance constraints.
 
-### 3. Establish structure and hierarchy
+Use [the design brief](templates/design-brief.md) for substantial work. If information is missing, make a conservative assumption unless it materially changes architecture or safety.
 
-Group related content, distinguish navigation from actions, and identify the primary action. Choose an information layout before choosing colors, corner shapes, or animation. Prefer a small number of clear regions over a pile of nested cards.
+### 3. Establish structure before styling
 
-### 4. Apply M3 foundations
+Separate navigation from actions, group content by meaning, identify the primary action, and choose a layout that fits the content. Prefer a few clear regions over a stack of nested cards. Design the empty, loading, error, and success states with the primary flow.
 
-Define semantic color roles, typography, shape, elevation, spacing, and icon usage as a coherent system. Support light and dark themes; consider dynamic color where the platform supports it and where user or brand requirements allow it. Read [design foundations](references/design-foundations.md).
+### 4. Define semantic foundations
 
-### 5. Make an intentional expressive pass
+Use the target library's supported theme roles for color, typography, shape, elevation, and spacing. Define complete light and dark schemes; consider dynamic color only where supported and appropriate to the product. Provide brand-preserving fallbacks. Check actual foreground/background pairings after runtime colors and state layers resolve.
 
-Use one or a few expressive levers when they reinforce the task:
+Read [design foundations](references/design-foundations.md).
 
-- Size and component flexibility to establish priority.
+### 5. Apply an intentional expressive pass
+
+Use a small number of expressive levers when they improve the task:
+
+- Size and flexible composition to establish priority.
 - Shape to distinguish roles, groups, or meaningful state.
-- Color to focus attention and communicate semantic meaning.
-- Typography to create hierarchy and character.
-- Containment to clarify groups and isolate important actions.
-- Motion to explain cause, continuity, state change, or spatial relationships.
+- Semantic color to communicate hierarchy and status.
+- Typography to create scannable hierarchy.
+- Containment to clarify relationships.
+- Motion to explain cause, continuity, progress, or state change.
 
-Do not maximize every lever. Routine settings, forms, dense data, and long reading surfaces usually need restraint. Read [expressive principles](references/expressive-principles.md).
+Do not maximize every lever. Settings, dense data, forms, admin tools, and long reading surfaces usually benefit from restraint. Record the user benefit and fallback for each major treatment.
 
-### 6. Select components and patterns
+Read [expressive principles](references/expressive-principles.md).
 
-Choose components by user intent and platform support, not by novelty. Prefer official components when they meet the need. Use custom components only for genuine gaps, and preserve expected semantics, states, and interaction behavior. Read [components and patterns](references/components-and-patterns.md).
+### 6. Choose components by behavior and platform support
 
-### 7. Design for the available window
+Select a component because its semantics and interaction fit the task, not because it looks novel in a showcase. Prefer official components where available. Use custom components only for real gaps and preserve labels, roles, states, focus, input behavior, and recovery.
 
-Adapt navigation, pane count, hierarchy, and information density to the app window, not merely to a device label. Support resizing, fold/unfold transitions, orientation changes, keyboard use, and large displays when relevant. Read [adaptive layouts](references/adaptive-layouts.md).
+Read [components and patterns](references/components-and-patterns.md).
 
-### 8. Define interaction, feedback, and motion
+### 7. Verify APIs and versions before coding
 
-Specify state transitions, feedback timing, focus behavior, error recovery, and cancellation. Motion should communicate a state change or spatial relationship; provide a reduced-motion alternative. Read [motion and feedback](references/motion-and-feedback.md).
+Use [the API/version matrix](references/api-version-matrix.md) as a dated starting point, then verify the exact symbol, signature, annotation, artifact, version, and minimum platform constraint against current official documentation and the project's resolved dependencies.
 
-### 9. Implement for the actual platform
+- Prefer stable APIs for production.
+- Use experimental APIs only when the user accepts the risk; isolate them and document the trade-off.
+- Never copy Compose API names or parameters into Flutter, Web, React Native, SwiftUI, or Views.
+- Never present a community package as an official platform API.
+- Do not upgrade dependencies just to access a design feature without explaining compatibility and migration cost.
 
-Use the smallest correct set of dependencies and stable APIs by default. Mark experimental APIs clearly and explain the trade-off before adopting them. Apply the platform-specific notes in [platform guidance](references/platform-guidance.md).
+### 8. Adapt to the actual window and platform
 
-### 10. Verify before handoff
+Measure available app/window bounds. Adapt pane count, navigation, density, and hierarchy based on available space, not device-model detection. Preserve selection, scroll position, focus, and in-progress input during resize or fold changes.
 
-Run relevant project checks and review every required state, viewport, input mode, theme, locale direction, and accessibility behavior. Do not report checks that were not run. Use [the review checklist](references/review-checklist.md) and [implementation workflow](references/implementation-workflow.md). Provide a concise handoff using [the template](templates/implementation-handoff.md).
+Read [adaptive layouts](references/adaptive-layouts.md) and the relevant platform guide. Wear OS requires its own interaction and layout model; do not treat it as a small phone.
+
+### 9. Specify interaction and motion
+
+For each transition, identify its trigger, meaning, affected elements, timing, interruption behavior, and reduced-motion fallback. Prefer the least interruptive feedback that makes the result clear. Do not delay task completion for decorative animation.
+
+Read [motion and feedback](references/motion-and-feedback.md).
+
+### 10. Implement incrementally
+
+Build in this order unless the product requires otherwise:
+
+1. Navigation and screen structure.
+2. Primary content and information hierarchy.
+3. Main actions, forms, and data/state transitions.
+4. Secondary controls and supporting information.
+5. Loading, empty, error, success, permission, and offline states.
+6. Expressive treatments and motion.
+7. Responsive/adaptive behavior and accessibility refinements.
+
+Reuse existing architecture and tokens. Keep dependencies minimal. Do not add placeholder interactions, fake data, or decorative controls that do nothing.
+
+### 11. Verify the result
+
+Run relevant formatter, linter, unit/component tests, build/type checks, and UI tests. Review light/dark themes, compact/expanded windows, large text, RTL, keyboard/pointer/touch, screen-reader semantics, and reduced motion when applicable.
+
+Use [the review checklist](references/review-checklist.md). If screenshots are available, review the exact viewport and state; do not infer runtime visuals from source code alone.
+
+For a structured, evidence-based review, use [visual review](references/visual-review.md) and [the scoring rubric](references/design-scoring.md). Only score criteria supported by supplied evidence; an unavailable screenshot or unrun check is not a pass.
+
+### 12. Hand off honestly
+
+Summarize implemented changes, key design decisions, platform/API versions verified, commands actually run and their results, known limitations, and remaining risks. Use [the implementation handoff](templates/implementation-handoff.md).
 
 ## Reference routing
 
-Load only the references needed for the current task:
+Load only what the task needs:
 
-| Task | Read |
+| Task | Reference |
 | --- | --- |
-| Any M3 Expressive design decision | `references/expressive-principles.md` |
-| Theme, color, typography, shape, elevation, spacing | `references/design-foundations.md` |
-| Choosing or composing components | `references/components-and-patterns.md` |
-| Animation, transitions, loading, feedback | `references/motion-and-feedback.md` |
-| Phone, tablet, foldable, desktop, or wearable adaptation | `references/adaptive-layouts.md` |
-| Accessibility, RTL, localization, input support | `references/accessibility-and-internationalization.md` |
-| Framework-specific implementation | `references/platform-guidance.md` |
-| End-to-end delivery and verification | `references/implementation-workflow.md` |
-| Auditing a completed design | `references/review-checklist.md` |
-| Current API, version, or source question | `references/official-sources.md` |
+| Expressive design decisions | \`references/expressive-principles.md\` |
+| Tokens, themes, color, type, shape, elevation | \`references/design-foundations.md\` |
+| Component selection and interaction patterns | \`references/components-and-patterns.md\` |
+| Motion, loading, and feedback | \`references/motion-and-feedback.md\` |
+| Window adaptation and foldables | \`references/adaptive-layouts.md\` |
+| Accessibility, RTL, localization, input | \`references/accessibility-and-internationalization.md\` |
+| Android/Compose examples | \`references/compose-recipes.md\` |
+| Flutter status and implementation | \`references/flutter-recipes.md\` |
+| Web implementation | \`references/web-recipes.md\` |
+| Wear OS | \`references/wear-os-guidance.md\` |
+| Current API/version claims | \`references/api-version-matrix.md\` and \`references/official-sources.md\` |
+| Screenshot/code review | \`references/visual-review.md\` |
+| Project reconnaissance | \`references/project-analysis.md\` |
+| Evidence-based quality score | \`references/design-scoring.md\` |
+| End-to-end implementation | \`references/implementation-workflow.md\` |
+| Final audit | \`references/review-checklist.md\` |
 
 ## Quality bar
 
-A result is ready only when:
-
-1. A user can identify the primary task and action without explanation.
-2. The design uses semantic Material foundations rather than arbitrary decoration.
-3. Expressive treatments have a specific purpose and are not applied uniformly.
-4. The interface remains understandable and usable at supported sizes and input modes.
-5. All meaningful states and failure paths are considered.
-6. Accessibility and localization are part of the implementation, not deferred polish.
-7. Platform APIs and dependency versions are verified and the handoff states what was actually tested.
-
-When the project cannot meet a requirement, identify the limitation and provide the safest platform-appropriate alternative. Never claim full Material 3 Expressive parity where the platform does not provide it.
+A result is ready only when the user can identify the primary task, Material foundations are semantic, expressive treatments have a reason, interactions and failure paths work, the layout fits supported windows, accessibility/localization are considered, and platform APIs are verified. When a requirement cannot be met, state the limitation and provide the safest platform-appropriate alternative. Never claim complete cross-platform parity without evidence.

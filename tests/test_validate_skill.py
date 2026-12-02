@@ -54,8 +54,7 @@ class ValidateSkillTests(unittest.TestCase):
     def test_broken_local_link_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self._make_skill(Path(directory), "[Missing](references/missing.md)")
-            errors = validate(root)
-            self.assertTrue(any("missing local reference" in e for e in errors))
+            self.assertTrue(any("missing local reference" in e for e in validate(root)))
 
     def test_frontmatter_is_parsed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -63,6 +62,18 @@ class ValidateSkillTests(unittest.TestCase):
             metadata, body = read_frontmatter(root / "SKILL.md")
             self.assertEqual(metadata["name"], "sample-skill")
             self.assertIn("Instructions.", body or "")
+
+    def test_invalid_json_template_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = self._make_skill(Path(directory), "Instructions.")
+            (root / "templates").mkdir()
+            (root / "templates" / "broken.json").write_text("{broken", encoding="utf-8")
+            self.assertTrue(any("invalid JSON" in error for error in validate(root)))
+
+    def test_reference_cannot_escape_root(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = self._make_skill(Path(directory), "[Outside](../secret.md)")
+            self.assertTrue(any("escapes the skill directory" in error for error in validate(root)))
 
 
 if __name__ == "__main__":
