@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "feat/**"
+      - "fix/**"
   pull_request:
 
 permissions:
@@ -12,8 +13,12 @@ permissions:
 
 jobs:
   validate:
-    name: Validate Agent Skill
+    name: Validate Agent Skill (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -21,10 +26,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
-      - name: Validate skill metadata and references
+      - name: Compile helper scripts
+        run: python -m compileall -q scripts tests
+
+      - name: Validate Skill metadata, references, and JSON
         run: python scripts/validate_skill.py
 
-      - name: Run validator tests
+      - name: Run tests
         run: python -m unittest discover -s tests -v
