@@ -74,7 +74,7 @@ Check hierarchy, interaction, accessibility, responsive behavior, and implementa
 
 
 
-This realistic workspace mockup is a visual example, not a screenshot of an existing product. Start with the outcome and constraints; let the actual project and platform shape the solution.
+Clarify the goal, inspect the project, shape and implement a platform-aware solution, then verify its accessibility and behavior.
 
 <img src="assets/readme/m3e-icons/symbol-prompt.png" width="24" height="24" align="absmiddle" alt=""> **Ask for a task, not just a look:**
 
