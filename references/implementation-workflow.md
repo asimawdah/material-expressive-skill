@@ -16,7 +16,7 @@ Do not replace the design system or upgrade dependencies without a clear require
 
 ## 2. Translate the request into a product brief
 
-Define the user, task, primary action, content hierarchy, screen states, constraints, and acceptance criteria. Use `templates/design-brief.md` for a substantial change.
+Define the user, task, primary action, content hierarchy, screen states, constraints, and acceptance criteria. Use [the design brief](../templates/design-brief.md) for a substantial change.
 
 If assumptions are necessary, state only those that materially affect the implementation.
 

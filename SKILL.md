@@ -147,22 +147,22 @@ Load only what the task needs:
 
 | Task | Reference |
 | --- | --- |
-| Expressive design decisions | \`references/expressive-principles.md\` |
-| Tokens, themes, color, type, shape, elevation | \`references/design-foundations.md\` |
-| Component selection and interaction patterns | \`references/components-and-patterns.md\` |
-| Motion, loading, and feedback | \`references/motion-and-feedback.md\` |
-| Window adaptation and foldables | \`references/adaptive-layouts.md\` |
-| Accessibility, RTL, localization, input | \`references/accessibility-and-internationalization.md\` |
-| Android/Compose examples | \`references/compose-recipes.md\` |
-| Flutter status and implementation | \`references/flutter-recipes.md\` |
-| Web implementation | \`references/web-recipes.md\` |
-| Wear OS | \`references/wear-os-guidance.md\` |
-| Current API/version claims | \`references/api-version-matrix.md\` and \`references/official-sources.md\` |
-| Screenshot/code review | \`references/visual-review.md\` |
-| Project reconnaissance | \`references/project-analysis.md\` |
-| Evidence-based quality score | \`references/design-scoring.md\` |
-| End-to-end implementation | \`references/implementation-workflow.md\` |
-| Final audit | \`references/review-checklist.md\` |
+| Expressive design decisions | `references/expressive-principles.md` |
+| Tokens, themes, color, type, shape, elevation | `references/design-foundations.md` |
+| Component selection and interaction patterns | `references/components-and-patterns.md` |
+| Motion, loading, and feedback | `references/motion-and-feedback.md` |
+| Window adaptation and foldables | `references/adaptive-layouts.md` |
+| Accessibility, RTL, localization, input | `references/accessibility-and-internationalization.md` |
+| Android/Compose examples | `references/compose-recipes.md` |
+| Flutter status and implementation | `references/flutter-recipes.md` |
+| Web implementation | `references/web-recipes.md` |
+| Wear OS | `references/wear-os-guidance.md` |
+| Current API/version claims | `references/api-version-matrix.md` and `references/official-sources.md` |
+| Screenshot/code review | `references/visual-review.md` |
+| Project reconnaissance | `references/project-analysis.md` |
+| Evidence-based quality score | `references/design-scoring.md` |
+| End-to-end implementation | `references/implementation-workflow.md` |
+| Final audit | `references/review-checklist.md` |
 
 ## Quality bar
 
