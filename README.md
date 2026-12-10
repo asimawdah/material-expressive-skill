@@ -235,3 +235,14 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Corrections to version claims should in
 ## <img src="assets/readme/m3e-icons/icon-license.png" width="32" height="32" align="absmiddle" alt=""> License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+## Support this project
+
+If this project is useful to you, consider supporting its continued development:
+
+<p align="center">
+  <a href="https://asimawdah.gumroad.com/l/vdyijs"><img src="https://img.shields.io/badge/☕_One--time_support-$5%2B-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="One-time support — $5+" /></a>
+  <a href="https://asimawdah.gumroad.com/l/qfngwe"><img src="https://img.shields.io/badge/♥_Monthly_support-$5%2B-EA4AAA?style=for-the-badge" alt="Monthly support — $5+" /></a>
+</p>
